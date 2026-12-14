@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chatbot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="auth" class="card" hidden>
+    <h1>AI Chatbot</h1>
+    <p class="muted" id="auth-subtitle">Log in to start chatting</p>
+    <form id="auth-form">
+      <label>Username <input id="username" autocomplete="username" required minlength="3"></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required minlength="6"></label>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button type="submit" id="auth-submit">Log in</button>
+    </form>
+    <p class="muted"><span id="switch-text">No account?</span>
+      <button type="button" class="link" id="switch-mode">Sign up</button></p>
+  </main>
+
+  <section id="chat" class="card chat" hidden>
+    <header>
+      <div><strong>AI Chatbot</strong><div class="muted" id="who"></div></div>
+      <div>
+        <button type="button" class="secondary" id="clear">Clear</button>
+        <button type="button" class="secondary" id="logout">Log out</button>
+      </div>
+    </header>
+    <div id="messages" aria-live="polite"></div>
+    <form id="chat-form">
+      <textarea id="prompt" rows="1" placeholder="Ask anything..." maxlength="4000" required></textarea>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
